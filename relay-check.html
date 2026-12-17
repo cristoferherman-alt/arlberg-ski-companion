@@ -1,6 +1,0 @@
-<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Relay check</title><pre id="o"></pre><script>
-const U='wss://pumegofewplzkrxbvmpy.supabase.co/realtime/v1/websocket?apikey=sb_publishable_ZKDHv9YOc7wz1u4BDPpFgA_Nve-4GZn&vsn=1.0.0',T='realtime:check'+Math.random().toString(36).slice(2),log=s=>document.getElementById('o').textContent+=s+'\n';
-function cl(n,topic){return new Promise(ok=>{const w=new WebSocket(U);w.onerror=()=>log(n+' error');w.onclose=e=>log(n+' closed '+e.code+' '+e.reason);w.onopen=()=>w.send(JSON.stringify({topic,event:'phx_join',payload:{config:{broadcast:{ack:false,self:false},presence:{key:''},postgres_changes:[],private:false}},ref:'1',join_ref:'1'}));
-w.onmessage=e=>{const m=JSON.parse(e.data);if(m.event==='phx_reply'&&m.ref==='1'){log(n+' join '+m.payload.status+' '+JSON.stringify(m.payload.response).slice(0,200));ok(w)}if(m.event==='broadcast')log(n+' got '+JSON.stringify(m.payload))}})}
-(async()=>{const a=await cl('A',T),b=await cl('B',T),c=await cl('C',T+'other');a.send(JSON.stringify({topic:T,event:'broadcast',payload:{type:'broadcast',event:'m',payload:{x:'hello'}},ref:'2',join_ref:'1'}));setTimeout(()=>log('done'),3000)})()
-</script>
